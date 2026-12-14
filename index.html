@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chairside Guide for Dentists</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--ink:#14262a;--mu:#546a6e;--ac:#0b6b5f;--ac2:#dff0ec;--wn:#a15c00;--dg:#b3261e;--ln:#d5dfdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1c;--sf:#172427;--ink:#e6efee;--mu:#9db3b5;--ac:#4fc4b0;--ac2:#1d3a38;--wn:#f0b04a;--dg:#ff8a80;--ln:#2a3d40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1c;--sf:#172427;--ink:#e6efee;--mu:#9db3b5;--ac:#4fc4b0;--ac2:#1d3a38;--wn:#f0b04a;--dg:#ff8a80;--ln:#2a3d40;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{padding:20px 16px 0;max-width:1000px;margin:auto}
+h1{font:600 28px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+h2{font:600 20px "Source Serif 4",Georgia,serif;margin:22px 0 6px}
+h3{font-size:15px;margin:18px 0 6px;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0;border-bottom:1px solid var(--ln)}
+nav button{font:500 14px inherit;font-family:inherit;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px;border-radius:8px;white-space:nowrap;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:4px 16px 40px}
+section{display:none}section.on{display:block}
+.w{overflow-x:auto;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--ln)}
+th{font-size:13px;color:var(--mu);font-weight:600;background:var(--ac2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:3px}
+input,select{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink);width:100%}
+.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.ck input{width:auto}
+.bar{height:12px;border-radius:6px;background:var(--ac2);overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--ac)}.bar i.x{background:var(--dg)}
+.big{font:600 22px "Source Serif 4",Georgia,serif}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:12px 0}
+.note{font-size:13px;color:var(--mu);margin:8px 0}
+.warn{border-left:4px solid var(--wn);padding:8px 12px;background:var(--sf);margin:12px 0;font-size:14px}
+.lim{font-weight:600;color:var(--dg)}
+#q{max-width:320px;margin:10px 0 0}
+td input{width:76px}details{margin:10px 0}summary{cursor:pointer;font-weight:500}pre{overflow-x:auto;font-size:12px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px;white-space:pre-wrap}#tr div{margin:4px 0}
+footer{max-width:1000px;margin:auto;padding:0 16px 24px;font-size:12px;color:var(--mu)}
+</style></head><body>
+<header><h1>Chairside guide for dentists</h1>
+<p class="sub">Calculator, common diagnoses and drugs, medication considerations, emergencies and prophylaxis.</p>
+<nav role="tablist" id="nav"></nav>
+<input id="q" type="search" placeholder="Filter rows in this tab…" aria-label="Filter"></header>
+<main>
+<section id="calc">
+<h2>Local anesthetic calculator</h2>
+<div class="f">
+<label>Weight<input id="wt" type="number" min="1" step="0.1" inputmode="decimal" placeholder="e.g. 70"></label>
+<label>Unit<select id="un"><option>kg</option><option>lb</option></select></label>
+<label>Cartridge volume<select id="vol"><option value="1.7">1.7 mL</option><option value="1.8" selected>1.8 mL</option><option value="2">2.0 mL</option><option value="2.2">2.2 mL</option></select></label>
+
+<label class="ck"><input type="checkbox" id="ca">Cardiac disease / ASA III–IV (epinephrine cap 0.04 mg)</label>
+</div>
+<div class="g2"><div><div class="big" id="o1">—</div><div class="bar"><i id="b1" style="width:0"></i></div><div class="note" id="o2"></div></div>
+<div><div class="big" id="o3">—</div><div class="bar"><i id="b2" style="width:0"></i></div><div class="note" id="o4"></div></div></div>
+<div class="w"><table id="ct"><thead><tr><th>Formulation</th><th>mg / cartridge</th><th>MRD (mg/kg)</th><th>Absolute max (mg)</th><th>MRD for this patient</th><th>Max cartridges from zero</th><th>Given</th><th>Left now</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Enter cartridges already given (decimals fine, e.g. 0.5). Mixed agents are combined as the sum of each agent’s fraction of its own MRD, which must stay at or below 100%. “Left now” is capped by whichever runs out first, the anesthetic or the epinephrine. *Levonordefrin is not counted toward the epinephrine cap.</p>
+<details><summary>Show the math</summary><div class="note"><b>Equations</b><br>mg per cartridge = concentration (%) × 10 × cartridge volume (mL)<br>kg = lb × 0.4536<br>MRD for this patient = min(weight in kg × MRD in mg/kg, absolute max)<br>Max cartridges from zero = MRD for this patient ÷ mg per cartridge<br>Fraction used = Σ (cartridges given × mg per cartridge ÷ that agent’s MRD for this patient)<br>Anesthetic cartridges left = (1 − fraction used) × MRD ÷ mg per cartridge<br>Epinephrine per mL: 1:100,000 = 0.01 mg, 1:50,000 = 0.02 mg, 1:200,000 = 0.005 mg<br>Epinephrine used = Σ cartridges × volume × mg/mL; cartridges left = (cap − used) ÷ (volume × mg/mL)<br>Left now = max(0, min(anesthetic left, epinephrine left))</div><div class="note"><b>Your numbers</b></div><div id="tr" class="note"></div></details><div class="warn">MRDs used (mg/kg, absolute cap): lidocaine 7 (500 mg), articaine 7 (500 mg), mepivacaine 4.4 (300 mg), prilocaine 6 (400 mg), bupivacaine 1.3 (90 mg). Other sources differ, so confirm against your cartridge’s package insert. Reduce the dose for children, elderly, frail, hepatic or renal impairment, and always use the lowest dose that gives effective anesthesia. Doses in this tab are ceilings, not targets. Children: weight-based only, never above the adult cap; bupivacaine is not recommended in young children.</div>
+<h3>Vasoconstrictor and LA quick facts</h3><div class="w"><table id="lq"></table></div>
+</section>
+<section id="dx"><h2>Common diagnoses and treatment</h2>
+<p class="note">Adult doses, normal renal and hepatic function. Adjust for weight, age, allergy, interactions and local formulary.</p><div id="dxh"></div></section>
+<section id="meds"><h2>Medication classes: dental considerations</h2><div id="mh"></div></section>
+<section id="emerg"><h2>Medical emergencies in the chair</h2>
+<div class="warn">Call EMS early for any emergency that is not resolving within minutes. Check kit expiry monthly: oxygen with BVM/masks, epinephrine, albuterol, nitroglycerin, aspirin, glucose, glucagon, diphenhydramine, naloxone, AED.</div><div id="eh"></div></section>
+<section id="more"><h2>Prophylaxis and other topics</h2><div id="xh"></div></section>
+</main>
+<footer>Reference summary for licensed clinicians. Verify against current drug labeling, ADA/AHA/AAP/AAPD/IADT guidance and local protocols before acting. Not a substitute for clinical judgment.</footer>
+<script>
+const D={
+dx:[
+["Antibiotic-free essentials",["Condition","Management and first-line drugs","Alternatives and cautions"],[
+["Reversible pulpitis","Remove stimulus or caries, restore. Analgesic PRN.","Desensitizing agent if cervical."],
+["Symptomatic irreversible pulpitis","Pulpectomy/RCT or extraction. Ibuprofen 400–600 mg q6h ± acetaminophen 500–1,000 mg q6h.","No antibiotics (ADA 2019). Failed IANB: buccal infiltration (articaine), intraligamentary or intraosseous."],
+["Pulp necrosis, localized swelling or acute apical abscess","Drain (I&D or canal access), RCT or extraction.","Antibiotics not indicated if localized and afebrile."],
+["Pericoronitis","Irrigate under operculum, debride, chlorhexidine 0.12% 15 mL rinse BID; consider extraction.","Antibiotics only with systemic signs."],
+["Alveolar osteitis (dry socket)","Saline irrigation, medicated dressing (eugenol/zinc oxide or commercial paste), NSAIDs; redress q24–48 h until pain-free.","No antibiotics. Prevention: atraumatic technique, CHX, smoking cessation."],
+["Dentin hypersensitivity","5% potassium nitrate or stannous fluoride paste, fluoride varnish, resin sealer.","Address recession, erosion, bruxism."],
+["TMD (myofascial, disc displacement)","Education, soft diet, heat, jaw rest, NSAID 1–2 wk, occlusal splint, PT.","Cyclobenzaprine 5–10 mg qhs, short course. Avoid long-term opioids and irreversible occlusal changes."]]],
+["Infection and periodontal",["Condition","Management and first-line drugs","Alternatives and cautions"],[
+["Odontogenic infection with systemic signs (fever, malaise, trismus, spreading, immunocompromised)","Source control plus amoxicillin 500 mg q8h (or 875 mg q12h) for 3–7 d; reassess at 48–72 h.","PCN allergy: azithromycin 500 mg d1 then 250 mg d2–5, or clindamycin 300–450 mg q6–8h (C. difficile risk). No response: add metronidazole 500 mg q8h. Dysphagia, floor-of-mouth, eye or neck involvement, airway threat: ED."],
+["Gingivitis","OHI, prophylaxis; CHX 0.12% 15 mL BID for ≤2 wk (staining, taste change).","Essential-oil or CPC rinse for long-term use."],
+["Periodontitis","Scaling and root planing, re-evaluate at 4–6 wk, maintenance q3 mo.","Antibiotics not routine; selected severe cases: amoxicillin 500 mg + metronidazole 500 mg q8h × 7 d with SRP. Doxycycline 20 mg BID is an adjunct option."],
+["Necrotizing gingivitis/periodontitis","Debridement, CHX, OHI; address stress, smoking, HIV.","Systemic involvement: metronidazole 500 mg q8h × 3–7 d (or amoxicillin). Metronidazole interacts with warfarin, lithium; alcohol traditionally avoided."],
+["Peri-implantitis","Mechanical debridement, CHX, OHI, adjust prosthesis.","Surgical therapy if progressive."],
+["Third-molar or surgical extraction","Dexamethasone 4–8 mg pre-op reduces swelling and trismus.","Routine antibiotics not needed; single pre-op amoxicillin 2 g may be considered in higher-risk cases."],
+["Implant placement","Amoxicillin 2 g one hour pre-op may lower early failure (Cochrane).","PCN allergy: azithromycin 500 mg or doxycycline 100 mg."]]],
+["Mucosal, salivary, caries, trauma",["Condition","Management and first-line drugs","Alternatives and cautions"],[
+["Oral candidiasis","Nystatin 100,000 U/mL 4–6 mL swish and swallow QID 7–14 d, or clotrimazole 10 mg troche 5×/d.","Fluconazole 200 mg d1 then 100–200 mg daily 7–14 d (warfarin, statin, QT interactions). Denture stomatitis: disinfect denture, out at night."],
+["Herpes labialis, recurrent HSV","Valacyclovir 2 g q12h × 1 d, or famciclovir 1,500 mg once, or acyclovir 400 mg 5×/d × 5 d; start at prodrome.","Topical penciclovir 1% or docosanol. Severe primary gingivostomatitis: acyclovir within 72 h plus fluids."],
+["Aphthous ulcers, erosive lichen planus","Triamcinolone 0.1% paste or clobetasol 0.05% gel BID–QID on dried lesion.","Dexamethasone 0.5 mg/5 mL rinse (spit); topical lidocaine for pain. Any ulcer >2–3 wk: biopsy. Recurrent severe: screen B12, iron, folate, celiac."],
+["Xerostomia","Water sips, saliva substitute, xylitol, 5,000 ppm fluoride paste; review drug list.","Pilocarpine 5 mg TID or cevimeline 30 mg TID (avoid in uncontrolled asthma, narrow-angle glaucoma, significant cardiac disease)."],
+["Caries prevention by risk","Fluoride varnish 5% NaF q3–6 mo; 1.1% NaF (5,000 ppm) paste for high-risk adults.","SDF 38% to arrest cavitated lesions (stains black; avoid in silver allergy). Sealants, xylitol."],
+["Trigeminal neuralgia","Refer for diagnosis. Carbamazepine 100–200 mg BID, titrate.","HLA-B*1502 screening in Asian ancestry; macrolide and azole interactions."],
+["Avulsed permanent tooth","Replant immediately (milk or saline if delayed); flexible splint 2 wk; RCT at 7–10 d if closed apex; check tetanus status.","Systemic antibiotic × 7 d (doxycycline if ≥12 y, otherwise amoxicillin). Dry time >60 min: poor prognosis."]]],
+["Analgesia and pediatric dosing",["Agent","Dose","Limits and cautions"],[
+["Ibuprofen","400–600 mg q6h with food","≤2,400 mg/d (OTC 1,200). Avoid in CKD, GI bleed, anticoagulation, late pregnancy, ACEi/ARB plus diuretic."],
+["Acetaminophen","500–1,000 mg q6h","≤3 g/d practical (label 4 g). Liver disease, alcohol; count combination products."],
+["Ibuprofen 400 mg + acetaminophen 1,000 mg","Single combined dose, then q6h as above","ADA-endorsed first-line for acute dental pain; opioids not first-line."],
+["Naproxen","500 mg then 250–500 mg q12h","≤1,000 mg/d."],
+["Ketorolac","10 mg PO q4–6h","≤5 d total; not with other NSAIDs; renal, bleeding risk."],
+["Celecoxib","200 mg once, then 100–200 mg BID","Sulfonamide allergy; CV risk."],
+["Hydrocodone/APAP 5/325","1 tab q6h PRN","Last resort, ≤3-day supply, check PDMP, count APAP total. Avoid codeine and tramadol under 12 y."],
+["Pediatric acetaminophen","10–15 mg/kg q4–6h","≤75 mg/kg/d and ≤5 doses/24 h."],
+["Pediatric ibuprofen","5–10 mg/kg q6–8h","≤40 mg/kg/d."],
+["Pediatric amoxicillin","20–40 mg/kg/d divided q8h","Not above adult dose."]]]],
+meds:[["Class → dental implications",["Class (examples)","Considerations","Practical action"],[
+["Warfarin","INR affects bleeding. Interactions that raise INR: metronidazole, fluconazole, macrolides, NSAIDs.","INR within 24–72 h; ≤3.5 usually fine for simple procedures. Local hemostasis (pressure, sutures, tranexamic acid 5% rinse 10 mL QID × 2 d). Don’t stop without physician."],
+["DOACs (apixaban, rivaroxaban, dabigatran, edoxaban)","Short half-life; bleeding mostly controllable locally. Renal function matters for dabigatran.","Usually continue for minor procedures; schedule early in day, take next dose after hemostasis. Complex surgery: consult prescriber."],
+["Antiplatelets (aspirin, clopidogrel, ticagrelor, prasugrel)","Increased oozing, rarely major bleeding.","Do not stop for routine dentistry; never stop dual therapy after stent without cardiology."],
+["Bisphosphonates, denosumab (also romosozumab)","MRONJ risk: low with oral bisphosphonates, higher with IV or denosumab, cancer dose, long duration, steroids, poor oral health.","Baseline exam and radiographs, finish invasive dental work first when possible, atraumatic extraction, primary closure, refer high-risk cases; evidence for drug holidays is limited, discuss with prescriber."],
+["ACE inhibitors, ARBs","Cough, angioedema; NSAIDs blunt effect and raise renal risk.","Prefer acetaminophen; avoid NSAID plus diuretic combination."],
+["Beta-blockers (esp. non-selective)","Epinephrine can cause hypertension and reflex bradycardia; blunted response to anaphylaxis treatment.","Aspirate, inject slowly, limit epinephrine to 0.04 mg, monitor BP."],
+["Calcium channel blockers (amlodipine, nifedipine), phenytoin, cyclosporine","Gingival overgrowth.","Meticulous plaque control, periodontal care, discuss alternatives with prescriber."],
+["Diuretics, clonidine, antihistamines, anticholinergics, TCAs, antipsychotics","Xerostomia, caries and candidiasis risk; orthostasis.","Fluoride, saliva support, sit up slowly."],
+["Nitrates, antianginals","PDE-5 inhibitors with nitrates are dangerous.","Patient brings nitroglycerin; short morning appointments, stress reduction."],
+["Statins","Myalgia; rhabdomyolysis with clarithromycin, erythromycin, itraconazole, fluconazole.","Choose amoxicillin or azithromycin when antibiotic needed."],
+["Insulin, sulfonylureas, SGLT2 inhibitors, metformin","Hypoglycemia with fasting; euglycemic DKA possible with SGLT2 inhibitors when fasting.","Eat normally, morning appointment, check glucose, keep glucose at hand. Poor control raises infection and perio risk."],
+["Chronic corticosteroids","Adrenal suppression, delayed healing, infection, hyperglycemia.","Stress-dose steroids are usually unnecessary for routine care under LA; consider for lengthy surgery or sedation with prolonged high-dose use (physician input)."],
+["Immunosuppressants and biologics (methotrexate, TNF inhibitors)","Infection, delayed healing, mucositis.","Don’t stop; coordinate. Methotrexate raised by NSAIDs and trimethoprim."],
+["SSRIs, SNRIs","Bleeding with NSAIDs, bruxism, xerostomia; serotonin syndrome with tramadol, linezolid, meperidine; QT with citalopram plus azithromycin or fluconazole.","Avoid tramadol and meperidine; check QT-prolonging combinations."],
+["TCAs, MAOIs","TCAs potentiate epinephrine; MAOIs: avoid meperidine, tramadol, dextromethorphan.","Limit epinephrine, no levonordefrin with TCAs; opioid choice with prescriber."],
+["Lithium","NSAIDs raise lithium and cause toxicity; metronidazole also.","Acetaminophen as analgesic."],
+["Benzodiazepines, gabapentinoids, opioids, sedatives","Additive CNS and respiratory depression; tolerance to opioids.","Multimodal non-opioid analgesia; avoid opioids with benzodiazepines; buprenorphine continue, naltrexone blocks opioids."],
+["Anticonvulsants (carbamazepine, valproate, phenytoin)","Carbamazepine raised by macrolides; valproate lowers platelets; phenytoin overgrowth.","Avoid erythromycin/clarithromycin with carbamazepine; CBC if bleeding."],
+["Inhaled steroids, bronchodilators, theophylline","Candidiasis; theophylline raised by erythromycin and fluoroquinolones; aspirin-sensitive asthma and NSAIDs.","Rinse after inhaler, bring rescue inhaler, avoid NSAIDs if aspirin-sensitive."],
+["Thyroid drugs","Uncontrolled hyperthyroidism: epinephrine and stress can trigger thyroid storm.","Defer elective care until controlled."],
+["Chemotherapy, head and neck radiation","Neutropenia, thrombocytopenia, mucositis, osteoradionecrosis risk (RT to jaws).","Dental clearance before treatment (≥2–3 wk), check counts (guide: ANC >1,000, platelets >50,000 for invasive care), coordinate with oncologist."],
+["HIV antiretrovirals (ritonavir, cobicistat)","Strong CYP3A4 inhibition raises midazolam, triazolam, fentanyl, some azoles and macrolides.","Check interactions before sedatives and antimicrobials."],
+["Supplements: ginkgo, garlic, ginger, fish oil, vitamin E, St John’s wort, kava","Bleeding; enzyme induction; sedation.","Ask about OTC and herbals; document."]]]],
+em:[["Emergency",["Situation","First actions","Drug and dose (adult)"],[
+["Syncope","Supine, legs up, airway, check pulse and BP, O2.","Ammonia inhalant optional. Persisting unconsciousness: EMS."],
+["Anaphylaxis","Stop exposure, call EMS, supine with legs up, O2.","Epinephrine 0.3–0.5 mg IM (1 mg/mL), anterolateral thigh, repeat q5–15 min. Children 0.01 mg/kg (15–30 kg: 0.15 mg). Add albuterol for wheeze."],
+["Asthma attack","Sit upright, O2.","Albuterol 4–8 puffs, repeat q20 min; severe or unresponsive: epinephrine IM, EMS."],
+["Angina","Stop, sit comfortable, O2 if SpO2 <90%.","Nitroglycerin 0.4 mg SL q5 min up to 3 doses (check SBP >90); call EMS if not resolved 5 min after first dose."],
+["Suspected MI","Call EMS, O2 if SpO2 <90%, monitor.","Aspirin 160–325 mg chewed, nitroglycerin if SBP allows. AED ready."],
+["Hypoglycemia","Conscious: glucose.","15–20 g oral glucose, repeat in 15 min. Unconscious: glucagon 1 mg IM, EMS."],
+["Seizure","Protect from injury, time it, no object in mouth.","Over 5 min: EMS; midazolam 10 mg IM or 5 mg intranasal if trained."],
+["Local anesthetic systemic toxicity","Stop injection, 100% O2, support airway, EMS.","Lipid emulsion 20%: 1.5 mL/kg bolus if available; benzodiazepine for seizure."],
+["Adrenal crisis","EMS, fluids, O2.","Hydrocortisone 100 mg IM/IV."],
+["Hypertensive urgency","≥180/110: stop, defer, rest and recheck.","Symptomatic (chest pain, neuro signs, severe headache): EMS."],
+["Opioid overdose","Airway, ventilations, EMS.","Naloxone 4 mg intranasal or 0.4–2 mg IM/IV, repeat q2–3 min."],
+["Choking","Abdominal thrusts if conscious; CPR if unresponsive.","Keep rubber dam clamps and crowns tethered to prevent aspiration."]]]],
+xt:[["Antibiotic prophylaxis",["Item","Recommendation","Details"],[
+["Infective endocarditis: who","Only highest-risk cardiac patients.","Prosthetic valve or repair material (incl. TAVR), previous IE, selected congenital heart disease (unrepaired cyanotic, repaired with prosthetic material within 6 months, residual defect at prosthetic site), cardiac transplant with valvulopathy."],
+["IE: which procedures","Manipulation of gingiva or periapical region, or perforation of oral mucosa.","Not for routine LA through uninfected tissue, radiographs, bracket placement, shedding teeth, lip trauma."],
+["IE regimen (30–60 min before)","Amoxicillin 2 g PO (child 50 mg/kg).","PCN allergy (non-anaphylactic): cephalexin 2 g; or azithromycin/clarithromycin 500 mg (child 15 mg/kg), or doxycycline 100 mg (child <45 kg: 2.2 mg/kg). NPO: ampicillin 2 g or cefazolin/ceftriaxone 1 g IM/IV. Clindamycin is no longer recommended (AHA 2021)."],
+["Prosthetic joints","Not routinely recommended.","Case-by-case with the orthopedic surgeon (ADA 2015)."]]],
+["Other practice topics",["Topic","Key points","Detail"],[
+["Pre-op screening","ASA class and vitals each visit.","BP <160/100 proceed; 160–179/100–109 limited care, minimal epinephrine, medical input; ≥180/110 defer elective. Defer elective care 6 months after MI or stroke; uncontrolled diabetes, hyperthyroidism, pheochromocytoma defer."],
+["Pregnancy and lactation","Second trimester best for elective care.","Generally acceptable: lidocaine with epinephrine, penicillins, cephalosporins, clindamycin, acetaminophen. Avoid tetracyclines, NSAIDs (especially after 20 wk), benzodiazepines, codeine. Left lateral tilt, radiographs with shielding if needed."],
+["Hemostasis","Pressure 20 min, local measures first.","Oxidized cellulose, collagen, sutures, tranexamic acid 5% rinse or soaked gauze; check CBC/INR and refer when uncontrolled."],
+["Methemoglobinemia","Prilocaine and benzocaine (esp. G6PD deficiency, infants).","Cyanosis, SpO2 ~85% unresponsive to O2, chocolate blood: O2, EMS; methylene blue 1–2 mg/kg IV. Benzocaine spray: avoid in children <2 y."],
+["Nerve injury and articaine","Paresthesia reports higher with 4% solutions for IANB.","Many clinicians use 2% lidocaine for IANB and articaine for infiltration; stop if electric shock sensation."],
+["LA allergy claims","Most “allergies” are syncope, epinephrine effects or sulfite reactions.","True amide allergy is rare; allergy referral for testing. Sulfite allergy: use plain solution."],
+["Penicillin allergy","Most labels are not true allergy.","Cephalosporins acceptable unless severe immediate reaction; consider allergy delabeling referral."],
+["Antibiotic interactions","Macrolides, metronidazole, azoles raise warfarin, statins, carbamazepine.","Tetracyclines chelate Ca/Fe/Mg. Metronidazole: avoid alcohol. Rifampin is the only well-documented contraceptive interaction."],
+["Nitrous oxide","Contraindicated or cautious in severe COPD, first trimester, B12 deficiency, recent eye gas surgery, bleomycin, MS.","Use 100% O2 flush at end; scavenge."],
+["Radiographs","ALARA and selection criteria; shield thyroid when it does not obscure the image.","Pregnancy: only when diagnostically needed."],
+["Oral cancer screening","Every adult, every recall.","Non-healing ulcer >2–3 wk, red or white patch, induration, unexplained mobility or numbness: biopsy or refer. Risks: tobacco, alcohol, HPV."],
+["Prescribing and documentation","Check PDMP, limit opioids, document indication, dose, interactions.","Chart for each LA: drug, concentration, mg, cartridges, site, time. Informed consent for extractions, sedation, implants."],
+["Latex and infection control","Ask about latex allergy; standard precautions every patient.","Sterilize handpieces, spore test weekly, instrument tracking."]]]]
+};
+function tb(t,h,r){return'<h3>'+t+'</h3><div class="w"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const put=(id,k)=>document.getElementById(id).innerHTML=D[k].map(a=>tb(a[0],a[1],a[2])).join('');
+put('dxh','dx');put('mh','meds');put('eh','em');put('xh','xt');
+document.getElementById('lq').innerHTML='<tbody><tr><td>Epinephrine 1:100,000</td><td>0.01 mg/mL (0.018 mg per 1.8 mL)</td></tr><tr><td>Epinephrine caps</td><td>0.2 mg healthy; 0.04 mg cardiac. About 11 healthy vs 2 cartridges of 1:100,000 at 1.8 mL.</td></tr><tr><td>% to mg/mL</td><td>Multiply percent by 10 (2% = 20 mg/mL)</td></tr><tr><td>Avoid epinephrine or use with great caution</td><td>Recent MI or CABG (<3–6 mo), unstable angina, refractory arrhythmia, uncontrolled HTN or hyperthyroidism, pheochromocytoma, cocaine use within 24 h</td></tr><tr><td>Duration guide</td><td>Plain mepivacaine/prilocaine short; lidocaine, articaine, epi-mepivacaine medium; bupivacaine long</td></tr></tbody>';
+const T=[["calc","LA calculator"],["dx","Diagnoses and Rx"],["meds","Medication classes"],["emerg","Emergencies"],["more","Prophylaxis and more"]];
+const nav=document.getElementById('nav');
+T.forEach(t=>{const b=document.createElement('button');b.textContent=t[1];b.setAttribute('role','tab');b.dataset.t=t[0];b.onclick=()=>{location.hash=t[0]};nav.appendChild(b)});
+function show(){let h=location.hash.slice(1);if(!T.some(t=>t[0]==='more'?h==='more':t[0]===h))h='calc';
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===h));
+nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===h));filt()}
+addEventListener('hashchange',show);
+function filt(){const v=document.getElementById('q').value.toLowerCase();document.querySelectorAll('section.on tbody tr').forEach(r=>{if(r.closest('#ct'))return;r.style.display=r.textContent.toLowerCase().includes(v)?'':'none'})}
+document.getElementById('q').oninput=filt;
+const P={L:[7,500],A:[7,500],M:[4.4,300],P:[6,400],B:[1.3,90]};
+const F=[["L","Lidocaine 2% + 1:100,000 epi",20,.01],["L","Lidocaine 2% + 1:50,000 epi",20,.02],["A","Articaine 4% + 1:100,000 epi",40,.01],["A","Articaine 4% + 1:200,000 epi",40,.005],["M","Mepivacaine 3% plain",30,0],["M","Mepivacaine 2% + 1:20,000 levonordefrin*",20,0],["P","Prilocaine 4% plain",40,0],["P","Prilocaine 4% + 1:200,000 epi",40,.005],["B","Bupivacaine 0.5% + 1:200,000 epi",5,.005]];
+const tbody=document.querySelector('#ct tbody');
+F.forEach((f,i)=>{const r=document.createElement('tr');r.innerHTML='<td>'+f[1]+'</td><td></td><td></td><td></td><td></td><td></td><td><input type="number" min="0" step="0.25" inputmode="decimal" aria-label="Cartridges given"></td><td></td>';tbody.appendChild(r)});
+const $=id=>document.getElementById(id),r1=x=>(Math.floor(x*10)/10).toFixed(1);
+function calc(){const w=(parseFloat($('wt').value)||0)*($('un').value==='lb'?0.4536:1),v=+$('vol').value,p=P,el=$('ca').checked?0.04:0.2;
+let fr=0,eu=0;const rows=[...tbody.children],d=[];
+F.forEach((f,i)=>{const mc=f[2]*v,m=Math.min(w*p[f[0]][0],p[f[0]][1]),n=Math.max(0,parseFloat(rows[i].querySelector('input').value)||0);if(m>0)fr+=n*mc/m;eu+=n*v*f[3];d.push([mc,m,n])});
+rows.forEach((r,i)=>{const f=F[i],[mc,m]=d[i],c=r.children;const pf=P[f[0]];c[1].textContent=mc.toFixed(1)+' mg';c[2].textContent=pf[0]+' mg/kg';c[3].textContent=pf[1]+' mg';
+if(!w){c[4].textContent=c[5].textContent=c[7].textContent='—';return}
+const ec=f[3]>0?el/(v*f[3]):Infinity,fz=Math.min(m/mc,ec),la=(1-fr)*m/mc,ep=f[3]>0?(el-eu)/(v*f[3]):Infinity,l=Math.max(0,Math.min(la,ep));
+c[4].textContent=Math.round(m)+' mg'+(w*pf[0]>pf[1]?' (cap)':'');c[5].textContent=r1(fz)+(ec<m/mc?' (epi)':'');
+c[7].innerHTML=(l<=0?'<span class="lim">0.0 — limit reached</span>':'<b>'+r1(l)+'</b>'+(ep<la?' (epi)':''))});
+if(!w){$('tr').textContent='Enter a weight to see the steps.';$('o1').textContent='Enter weight';$('o3').textContent='—';$('o2').textContent=$('o4').textContent='';$('b1').style.width=$('b2').style.width='0';return}
+const pc=Math.round(fr*100),pe=Math.round(eu/el*100);
+$('o1').textContent=pc+'% of anesthetic limit';$('o2').textContent=w.toFixed(1)+' kg · '+(fr>=1?'limit reached or exceeded':(100-pc)+'% remaining');
+$('o3').textContent=eu.toFixed(3)+' / '+el+' mg epinephrine';$('o4').textContent=pe>=100?'Epinephrine cap reached or exceeded':(100-pe)+'% remaining';
+$('b1').style.width=Math.min(100,pc)+'%';$('b1').className=pc>=100?'x':'';$('b2').style.width=Math.min(100,pe)+'%';$('b2').className=pe>=100?'x':'';trace(w,v,el,d,fr,eu)}
+document.querySelectorAll('#calc input,#calc select').forEach(e=>{e.oninput=calc;e.onchange=calc});
+function trace(w,v,el,d,fr,eu){const o=[],f2=x=>+x.toFixed(2);
+o.push('Weight = '+f2(w)+' kg'+($('un').value==='lb'?' ('+f2(w/0.4536)+' lb × 0.4536)':'')+'; cartridge = '+v+' mL; epinephrine cap = '+el+' mg');
+let any=false;F.forEach((f,i)=>{const [mc,m,n]=d[i],pf=P[f[0]];if(!n)return;any=true;
+o.push(f[1]+': '+n+' given. Each = '+f[2]+' mg/mL × '+v+' mL = '+f2(mc)+' mg. MRD = min('+pf[0]+' × '+f2(w)+' = '+f2(w*pf[0])+', '+pf[1]+') = '+f2(m)+' mg. Fraction used = '+n+' × '+f2(mc)+' ÷ '+f2(m)+' = '+f2(n*mc/m)+(f[3]?'. Epinephrine = '+n+' × '+v+' × '+f[3]+' = '+f2(n*v*f[3])+' mg.':''))});
+if(!any)o.push('Enter cartridges given to see usage steps.');
+o.push('Totals: anesthetic fraction used = '+f2(fr)+' ('+Math.round(fr*100)+'%); epinephrine used = '+eu.toFixed(3)+' mg of '+el+' mg.');
+const [mc,m]=d[0],la=(1-fr)*m/mc,ep=(el-eu)/(v*F[0][3]);
+o.push('Worked check, '+F[0][1]+': anesthetic left = (1 − '+f2(fr)+') × '+f2(m)+' ÷ '+f2(mc)+' = '+f2(la)+'; epinephrine left = ('+el+' − '+eu.toFixed(3)+') ÷ ('+v+' × '+F[0][3]+') = '+f2(ep)+'; left now = max(0, min('+f2(la)+', '+f2(ep)+')) = '+f2(Math.max(0,Math.min(la,ep)))+'.');
+$('tr').innerHTML=o.map(s=>'<div>'+s+'</div>').join('')}
+calc();show();
+
+</script></body></html>
